@@ -1,3 +1,250 @@
+@import "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ===== Design Tokens ===== */
+:root {
+    --background: 222 47% 4%;
+    --background-secondary: 222 40% 6%;
+    --foreground: 225 60% 98%;
+    --card: 222 40% 8%;
+    --card-foreground: 225 60% 98%;
+    --popover: 222 40% 8%;
+    --popover-foreground: 225 60% 98%;
+    --primary: 187 100% 50%;
+    --primary-foreground: 222 47% 4%;
+    --secondary: 262 91% 56%;
+    --secondary-foreground: 225 60% 98%;
+    --muted: 222 30% 15%;
+    --muted-foreground: 222 20% 65%;
+    --accent: 187 100% 50%;
+    --accent-foreground: 222 47% 4%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 20% 15%;
+    --input: 222 20% 15%;
+    --ring: 187 100% 50%;
+    --radius: 0.875rem;
+    --neon-cyan: #00f0ff;
+    --neon-blue: #2979ff;
+    --neon-purple: #b829f7;
+    --neon-pink: #ff2bd6;
+    --neon-green: #00ff9d;
+    --deep-navy: #070a12;
+    --navy-secondary: #0b0f1c;
+    --text-primary: #f4f7ff;
+    --text-secondary: #a7b1c8;
+}
+
+* {
+    border-color: hsl(var(--border));
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #070a12;
+    color: #f4f7ff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: Inter, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: Space Grotesk, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* ===== Gradient Text ===== */
+.gradient-text {
+    background: linear-gradient(135deg,
+            var(--neon-cyan),
+            var(--neon-blue),
+            var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===== Neon Card ===== */
+.neon-card {
+    background: #0b0f1c8c;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 22px;
+    position: relative;
+    box-shadow: 0 18px 50px #00000073;
+}
+
+.neon-card:before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 23px;
+    padding: 1px;
+    background: linear-gradient(135deg,
+            var(--neon-cyan),
+            var(--neon-blue),
+            var(--neon-purple),
+            var(--neon-pink));
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ===== Glass Effect ===== */
+.glass {
+    background: #0b0f1cb3;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ===== Gradient Button ===== */
+.btn-gradient {
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+    color: var(--deep-navy);
+    font-weight: 600;
+    border-radius: 14px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-gradient:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-gradient:hover:before {
+    opacity: 1;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px #00f0ff4d;
+}
+
+.btn-gradient span {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Outline Button ===== */
+.btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-primary);
+    border-radius: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    border-color: var(--neon-cyan);
+    background: #00f0ff0d;
+    transform: translateY(-2px);
+}
+
+/* ===== Animations ===== */
+@keyframes float {
+
+    0%,
+    to {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    to {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ===== Pricing Card Popular ===== */
+.pricing-card-popular {
+    position: relative;
+    background: #0b0f1ccc;
+    border-radius: 24px;
+}
+
+.pricing-card-popular:before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 26px;
+    padding: 2px;
+    background: linear-gradient(135deg,
+            var(--neon-cyan),
+            var(--neon-blue),
+            var(--neon-purple));
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* ===== Reveal Animation ===== */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== Noise Overlay ===== */
+.noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
